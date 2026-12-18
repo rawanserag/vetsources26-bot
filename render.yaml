@@ -1,0 +1,15 @@
+# الملف ده اختياري. لو عملتي الخدمة من الشاشة بتاعة Render، مش محتاجاه.
+# لو Render عرض عليك "Blueprint"، ده اللي هيقراه.
+services:
+  - type: web
+    name: vetsources26-bot
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false        # Render هيسألك عليه، متكتبيهوش هنا
+      - key: ADMIN_ID
+        sync: false
